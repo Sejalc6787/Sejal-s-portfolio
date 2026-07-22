@@ -1,0 +1,13 @@
+{
+  "name": "sejal-portfolio",
+  "version": "1.0.0",
+  "description": "Portfolio for Sejal Choudhary",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0"
+  }
+}

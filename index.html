@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sejal Choudhary | Portfolio</title>
+    <meta name="description" content="Portfolio of Sejal Choudhary - Tech Student, Developer, Blogger, and Poet.">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Lenis CSS (optional base styles) -->
+    <style>
+      html.lenis, html.lenis body { height: auto; width: 100vw; }
+      .lenis.lenis-smooth { scroll-behavior: auto !important; }
+      .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+      .lenis.lenis-stopped { overflow: hidden; }
+      .lenis.lenis-scrolling iframe { pointer-events: none; }
+    </style>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'aw-bg': '#0f0d0c',
+              'aw-light': '#eaddcf',
+              'aw-gold': '#c89f84',
+              'aw-muted': '#948b85',
+              'aw-panel': '#1a1715',
+            },
+            fontFamily: {
+              'serif': ['Playfair Display', 'serif'],
+              'mono': ['JetBrains Mono', 'monospace'],
+              'sans': ['Inter', 'sans-serif'],
+            }
+          }
+        }
+      }
+    </script>
+</head>
+<body class="bg-aw-bg text-aw-light font-sans overflow-x-hidden antialiased selection:bg-aw-gold selection:text-aw-bg">
+
+    <!-- Noise Overlay -->
+    <div class="noise"></div>
+
+    <!-- Magnetic Custom Cursor -->
+    <div class="cursor-dot hidden md:block"></div>
+    <div class="cursor-ring hidden md:block"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 w-full z-50 px-6 py-6 flex justify-between items-center mix-blend-difference pointer-events-none">
+        <div class="font-serif italic text-2xl text-aw-light pointer-events-auto nav-link">SC.</div>
+        <div class="hidden md:flex gap-8 font-mono text-xs tracking-widest uppercase pointer-events-auto">
+            <a href="#about" class="hover:text-aw-gold transition-colors nav-link">01. About</a>
+            <a href="#experience" class="hover:text-aw-gold transition-colors nav-link">02. Experience</a>
+            <a href="#projects" class="hover:text-aw-gold transition-colors nav-link">03. Projects</a>
+            <a href="#contact" class="hover:text-aw-gold transition-colors nav-link">04. Contact</a>
+        </div>
+    </nav>
+
+    <!-- Preloader (Optional simple fade) -->
+    <div class="preloader fixed inset-0 z-[100] bg-aw-bg flex items-center justify-center">
+        <div class="font-serif italic text-4xl text-aw-gold loading-text">Loading...</div>
+    </div>
+
+    <!-- Main Content Wrapper for Lenis -->
+    <main id="smooth-wrapper">
+        <div id="smooth-content">
+            
+            <!-- HERO SECTION -->
+            <section id="about" class="relative min-h-screen flex items-center justify-center px-6 pt-20 overflow-hidden">
+                <!-- Massive Background Typography -->
+                <div class="absolute inset-0 flex flex-col justify-center items-center pointer-events-none opacity-5 select-none overflow-hidden z-0">
+                    <h1 class="font-serif text-[18vw] leading-[0.8] whitespace-nowrap bg-text translate-x-[-10%]">Art in Logic</h1>
+                    <h1 class="font-serif text-[18vw] leading-[0.8] whitespace-nowrap bg-text translate-x-[10%]">Code in Poetry</h1>
+                </div>
+
+                <div class="container mx-auto max-w-7xl relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    
+                    <!-- Left: Poetic Intro -->
+                    <div class="lg:col-span-7 flex flex-col justify-center hero-left">
+                        <div class="font-mono text-xs text-aw-gold tracking-widest uppercase mb-6 hero-stagger">
+                            <span>//</span> System initialized | Location: Earth, Milkyway
+                        </div>
+                        <h2 class="font-serif text-5xl md:text-7xl lg:text-8xl leading-tight mb-8 hero-stagger">
+                            Sejal <br><span class="italic text-aw-gold">Choudhary</span>
+                        </h2>
+                        <div class="w-full max-w-lg hero-stagger">
+                            <p class="font-sans text-lg md:text-xl font-light text-aw-muted leading-relaxed mb-10">
+                                Project Manager & Web Developer. Merging technical logic with creative expression. Building scalable architectures and crafting digital experiences that resonate.
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-8 font-mono text-xs uppercase tracking-widest hero-stagger">
+                            <a href="#projects" class="magnetic-btn border border-aw-gold/30 px-8 py-4 hover:bg-aw-gold hover:text-aw-bg transition-colors">View Work</a>
+                            <a href="#contact" class="hover:text-aw-gold transition-colors underline underline-offset-4">Get in Touch</a>
+                        </div>
+                    </div>
+
+                    <!-- Right: Advanced Photo Masking & Stats -->
+                    <div class="lg:col-span-5 relative h-[60vh] lg:h-[80vh] flex items-center justify-center hero-right">
+                        <!-- Photo Wrapper with Parallax -->
+                        <div class="photo-wrapper relative w-[80%] max-w-[400px] aspect-[3/4] overflow-hidden rounded-t-full rounded-b-xl border border-white/5">
+                            <div class="parallax-img w-full h-[120%] -top-[10%] absolute">
+                                <!-- USER ACTION: REPLACE 'your-photo.jpg' WITH YOUR ACTUAL PHOTO -->
+                                <img src="your-photo.jpg" alt="Sejal Choudhary" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-[1.5s]" onerror="this.src='https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=1000&auto=format&fit=crop';">
+                                <div class="absolute inset-0 bg-aw-gold/10 mix-blend-overlay"></div>
+                            </div>
+                        </div>
+
+                        <!-- Orbiting/Floating Data Readouts -->
+                        <div class="absolute top-1/4 -right-10 glass-panel p-4 rounded-sm border-l-2 border-aw-gold shadow-2xl stat-panel" data-speed="1.1">
+                            <div class="font-mono text-[10px] text-aw-muted mb-1">CGPA_READOUT</div>
+                            <div class="font-mono text-lg text-aw-light">8.62</div>
+                        </div>
+
+                        <div class="absolute bottom-1/4 -left-10 glass-panel p-4 rounded-sm border-l-2 border-aw-gold shadow-2xl stat-panel" data-speed="0.9">
+                            <div class="font-mono text-[10px] text-aw-muted mb-1">LEETCODE_STREAK</div>
+                            <div class="font-mono text-lg text-aw-light">125+</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- EXPERIENCE SECTION (Editorial Layout) -->
+            <section id="experience" class="py-32 px-6 bg-aw-panel relative z-20">
+                <div class="container mx-auto max-w-7xl">
+                    <div class="flex flex-col md:flex-row gap-6 md:gap-12 items-baseline mb-20 section-header">
+                        <span class="font-mono text-aw-gold text-sm">02.</span>
+                        <h2 class="font-serif text-5xl md:text-7xl italic">Experience</h2>
+                        <div class="h-[1px] flex-grow bg-white/10 hidden md:block"></div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+                        <!-- iSoftwareLab (Large Span) -->
+                        <div class="md:col-span-8 group hover-box relative overflow-hidden glass-panel p-10 md:p-16 border border-white/5 transition-colors hover:border-aw-gold/30">
+                            <div class="absolute inset-0 bg-gradient-to-br from-aw-gold/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+                            <div class="relative z-10 flex flex-col h-full justify-between">
+                                <div class="mb-12">
+                                    <div class="flex justify-between items-start mb-6">
+                                        <h3 class="font-serif text-3xl md:text-5xl group-hover:text-aw-gold transition-colors duration-500">Project Manager</h3>
+                                        <span class="font-mono text-xs text-aw-muted text-right">Feb 2026<br>Present</span>
+                                    </div>
+                                    <p class="font-mono text-sm text-aw-gold mb-6">> iSoftwareLab</p>
+                                    <p class="font-sans text-lg text-aw-muted leading-relaxed max-w-xl">
+                                        Managing enterprise software projects from planning to deployment using Agile methodology. Leading UI/UX, backend development, testing, deployment, and client communication.
+                                    </p>
+                                </div>
+                                <div class="flex gap-4 font-mono text-[10px] uppercase tracking-widest text-aw-light/50">
+                                    <span class="border border-white/10 px-3 py-1 rounded-full">Agile</span>
+                                    <span class="border border-white/10 px-3 py-1 rounded-full">Leadership</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Small Stack Right -->
+                        <div class="md:col-span-4 flex flex-col gap-8">
+                            <!-- KisanOne -->
+                            <div class="group hover-box relative overflow-hidden glass-panel p-8 border border-white/5 transition-colors hover:border-aw-gold/30 flex-1">
+                                <div class="absolute inset-0 bg-gradient-to-br from-aw-gold/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+                                <div class="relative z-10">
+                                    <h3 class="font-serif text-2xl mb-2 group-hover:text-aw-gold transition-colors duration-500">Web Dev Intern</h3>
+                                    <p class="font-mono text-xs text-aw-gold mb-4">> KisanOne <span class="text-aw-muted ml-2">(Mar-Jul '26)</span></p>
+                                    <p class="font-sans text-sm text-aw-muted leading-relaxed">
+                                        Developed responsive web pages and reusable UI components. Collaborated with dev teams to implement features.
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <!-- E-Cell -->
+                            <div class="group hover-box relative overflow-hidden glass-panel p-8 border border-white/5 transition-colors hover:border-aw-gold/30 flex-1">
+                                <div class="absolute inset-0 bg-gradient-to-br from-aw-gold/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+                                <div class="relative z-10">
+                                    <h3 class="font-serif text-2xl mb-2 group-hover:text-aw-gold transition-colors duration-500">Campus Ambassador</h3>
+                                    <p class="font-mono text-xs text-aw-gold mb-4">> E-Cell IIT Bombay <span class="text-aw-muted ml-2">('25-Present)</span></p>
+                                    <p class="font-sans text-sm text-aw-muted leading-relaxed">
+                                        Representing E-Cell IIT Bombay and promoting entrepreneurship initiatives among students.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PROJECTS SECTION (Bento Box) -->
+            <section id="projects" class="py-32 px-6 relative z-10 overflow-hidden">
+                <div class="container mx-auto max-w-7xl">
+                    <div class="flex flex-col md:flex-row-reverse gap-6 md:gap-12 items-baseline mb-20 section-header">
+                        <span class="font-mono text-aw-gold text-sm">03.</span>
+                        <h2 class="font-serif text-5xl md:text-7xl italic text-right">Selected Work</h2>
+                        <div class="h-[1px] flex-grow bg-white/10 hidden md:block"></div>
+                    </div>
+
+                    <!-- Bento Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-12 auto-rows-[auto] gap-6">
+                        
+                        <!-- Project 1 (Wide) -->
+                        <div class="md:col-span-8 group bento-item relative overflow-hidden glass-panel p-8 border border-white/5 cursor-none">
+                            <div class="absolute inset-0 bg-aw-gold/5 transform translate-y-full group-hover:translate-y-0 transition-transform duration-700 ease-out z-0"></div>
+                            <div class="relative z-10 flex flex-col h-full">
+                                <div class="flex justify-between items-start mb-12">
+                                    <a href="https://bounty-base.vercel.app/" target="_blank" class="font-serif text-4xl italic group-hover:text-aw-gold transition-colors duration-500 cursor-none hover:underline">BountyBase</a>
+                                    <span class="font-mono text-xs text-aw-muted">2026</span>
+                                </div>
+                                <p class="font-sans text-lg text-aw-muted max-w-md mb-8 flex-grow">
+                                    A decentralized freelance marketplace using blockchain escrow for secure payments. Features DAO governance and smart contracts.
+                                </p>
+                                <div class="flex gap-4 font-mono text-[10px] text-aw-gold uppercase tracking-widest">
+                                    <span>Next.js</span>
+                                    <span>Solidity</span>
+                                    <span>Supabase</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Project 2 (Square) -->
+                        <div class="md:col-span-4 group bento-item relative overflow-hidden glass-panel p-8 border border-white/5 cursor-none bg-aw-panel/50">
+                            <div class="absolute inset-0 bg-aw-gold/5 transform translate-y-full group-hover:translate-y-0 transition-transform duration-700 ease-out z-0"></div>
+                            <div class="relative z-10 flex flex-col h-full">
+                                <div class="flex justify-between items-start mb-8">
+                                    <h3 class="font-serif text-3xl group-hover:text-aw-gold transition-colors duration-500">SORTIE</h3>
+                                    <span class="font-mono text-xs text-aw-muted">2026</span>
+                                </div>
+                                <p class="font-sans text-sm text-aw-muted mb-8 flex-grow">
+                                    An enterprise Drone-as-a-Service platform developed for mission planning, fleet management and compliance tracking.
+                                </p>
+                                <div class="flex flex-wrap gap-3 font-mono text-[10px] text-aw-gold uppercase tracking-widest">
+                                    <span>Next.js</span>
+                                    <span>FastAPI</span>
+                                    <span>PostgreSQL</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Project 3 (Square) -->
+                        <div class="md:col-span-5 group bento-item relative overflow-hidden glass-panel p-8 border border-white/5 cursor-none bg-aw-panel/50">
+                            <div class="absolute inset-0 bg-aw-gold/5 transform translate-y-full group-hover:translate-y-0 transition-transform duration-700 ease-out z-0"></div>
+                            <div class="relative z-10 flex flex-col h-full">
+                                <div class="flex justify-between items-start mb-8">
+                                    <h3 class="font-serif text-3xl group-hover:text-aw-gold transition-colors duration-500">SkillGraphAI</h3>
+                                    <span class="font-mono text-xs text-aw-muted">2025</span>
+                                </div>
+                                <p class="font-sans text-sm text-aw-muted mb-8 flex-grow">
+                                    An AI-powered personalized learning platform using dynamic skill dependency graphs. Presented at Microsoft Imagine Cup 2026.
+                                </p>
+                                <div class="flex flex-wrap gap-3 font-mono text-[10px] text-aw-gold uppercase tracking-widest">
+                                    <span>Next.js</span>
+                                    <span>Python</span>
+                                    <span>AI</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Project 4 (Wide) -->
+                        <div class="md:col-span-7 group bento-item relative overflow-hidden glass-panel p-8 border border-white/5 cursor-none">
+                            <div class="absolute inset-0 bg-aw-gold/5 transform translate-y-full group-hover:translate-y-0 transition-transform duration-700 ease-out z-0"></div>
+                            <div class="relative z-10 flex flex-col h-full">
+                                <div class="flex justify-between items-start mb-12">
+                                    <h3 class="font-serif text-4xl italic group-hover:text-aw-gold transition-colors duration-500">Mitra4Campus</h3>
+                                    <span class="font-mono text-xs text-aw-muted">2025</span>
+                                </div>
+                                <p class="font-sans text-lg text-aw-muted max-w-md mb-8 flex-grow">
+                                    An AI-powered campus assistant providing centralized access to academic resources, notices and student services.
+                                </p>
+                                <div class="flex gap-4 font-mono text-[10px] text-aw-gold uppercase tracking-widest">
+                                    <span>Next.js</span>
+                                    <span>AI</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- FOOTER / CONTACT SECTION -->
+            <section id="contact" class="py-40 px-6 relative bg-aw-bg overflow-hidden flex flex-col justify-center items-center">
+                <div class="absolute w-[1px] h-[200px] bg-gradient-to-b from-transparent via-aw-gold to-transparent top-0 left-1/2 -translate-x-1/2"></div>
+                
+                <div class="container mx-auto max-w-4xl text-center relative z-10 mt-10">
+                    <div class="font-mono text-xs text-aw-gold uppercase tracking-widest mb-8">04. What's Next?</div>
+                    
+                    <h2 class="font-serif text-6xl md:text-8xl leading-tight mb-12 footer-text">
+                        Let's craft the <br>
+                        <span class="italic text-aw-gold">next chapter.</span>
+                    </h2>
+                    
+                    <a href="mailto:sejalc496@gmail.com" class="magnetic-btn inline-block font-mono text-sm border border-aw-gold text-aw-gold px-12 py-5 hover:bg-aw-gold hover:text-aw-bg transition-colors uppercase tracking-widest">
+                        Say Hello
+                    </a>
+
+                    <div class="flex flex-wrap justify-center gap-8 md:gap-12 mt-32 font-mono text-xs uppercase tracking-widest footer-links">
+                        <a href="https://www.linkedin.com/in/sejal-choudhary-910301348/" target="_blank" class="hover:text-aw-gold transition-colors nav-link">LinkedIn</a>
+                        <a href="https://github.com/Sejalc6787" target="_blank" class="hover:text-aw-gold transition-colors nav-link">GitHub</a>
+                        <a href="https://portfolio-sejalc496-7764s-projects.vercel.app/" target="_blank" class="hover:text-aw-gold transition-colors nav-link">Old Portfolio</a>
+                    </div>
+                </div>
+
+                <div class="absolute bottom-6 font-mono text-[10px] text-aw-muted uppercase tracking-widest text-center w-full">
+                    Designed & Built by Sejal Choudhary &copy; 2026
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <!-- GSAP Core & ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <!-- Lenis for Smooth Scrolling -->
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.27/bundled/lenis.min.js"></script>
+    
+    <!-- Custom JS (Must run after GSAP/Lenis load) -->
+    <script src="script.js"></script>
+</body>
+</html>

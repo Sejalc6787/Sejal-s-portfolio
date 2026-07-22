@@ -1,0 +1,95 @@
+/* Basic Reset & Tailwind takes care of the rest */
+html, body {
+    margin: 0;
+    padding: 0;
+    background-color: #0f0d0c; /* aw-bg */
+}
+
+/* Hide default cursor on desktop since we have a custom one */
+@media (min-width: 768px) {
+    body, a, button, .nav-link, .magnetic-btn, .hover-box, .bento-item {
+        cursor: none !important;
+    }
+}
+
+/* Noise/Grain Overlay */
+.noise {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Custom Cursor */
+.cursor-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 6px;
+    height: 6px;
+    background-color: #c89f84; /* aw-gold */
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 10000;
+    transition: width 0.3s, height 0.3s, background-color 0.3s;
+}
+
+.cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(200, 159, 132, 0.4);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 9999;
+    transition: width 0.3s, height 0.3s, border-color 0.3s;
+}
+
+/* Cursor Hover States applied via JS */
+.cursor-dot.hovered {
+    width: 12px;
+    height: 12px;
+    background-color: #eaddcf;
+}
+
+.cursor-ring.hovered {
+    width: 60px;
+    height: 60px;
+    border-color: rgba(234, 221, 207, 0.8);
+    background-color: rgba(234, 221, 207, 0.05);
+    backdrop-filter: blur(2px);
+}
+
+/* Glass Panels */
+.glass-panel {
+    background: rgba(26, 23, 21, 0.4);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+/* Typography & Background Animations */
+.bg-text {
+    background: linear-gradient(180deg, rgba(200,159,132,0.15) 0%, rgba(200,159,132,0) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Parallax Image Wrapper */
+.photo-wrapper {
+    mask-image: radial-gradient(white, black);
+    -webkit-mask-image: -webkit-radial-gradient(white, black);
+}
+
+/* Fix for Lenis scrolling with position fixed elements */
+.fixed {
+    position: fixed;
+}
